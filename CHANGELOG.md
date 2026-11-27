@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-11-27
+
+The README example calls `part.codec_set_mute` without a binding.  `examples/headphones.nv` keeps `let _ =` before the two `push` calls that fill the buffer and says in a comment that the frames fit it.  No signature of the package changed.
+
 ## 0.2.0 — 2026-11-12
 
 Moves off its stand-ins onto devices-nv 0.4.0 and embedded-hal-nv 0.4.0. The release depends on both.
