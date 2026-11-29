@@ -104,6 +104,8 @@
 //     take effect; the final ANA_POWER write clears STARTUP_POWERUP and keeps
 //     LINREG_SIMPLE_POWERUP as the example does.  The level is not verified.
 
+use std.int
+use std.math
 use embedded_hal.{ BoardI2c, BoardTimer, I2cBus, Timer, I2s, I2sConfig, I2sRole, I2sFormat }
 use dev_bus.{ DeviceWiring, DevBytes }
 use dev_audio.{ AudioCodec, AudioFormat, AudioFraming, CodecPath, MilliDb }
@@ -793,10 +795,7 @@ pub fn adc_volume_of(g: MilliDb) -> ?AdcVolume
         return None
     if g.mdb < 0
         return Some(AdcVolume { m6: true, code: (g.mdb - ADC_LOW_MDB) / ADC_STEP_MDB })
-    var top = g.mdb
-    if top > ADC_MAX_MDB
-        top = ADC_MAX_MDB
-    Some(AdcVolume { m6: false, code: top / ADC_STEP_MDB })
+    Some(AdcVolume { m6: false, code: math.min(g.mdb, ADC_MAX_MDB) / ADC_STEP_MDB })
 
 // The gain of the ADC volume fields, in thousandths of a decibel.
 pub fn adc_volume_mdb(v: AdcVolume) -> Int
@@ -876,11 +875,7 @@ pub fn dac_volume_set<P: Sgtl5000Port>(p: P, g: MilliDb) -> ?MilliDb [hw]
 // `None`.  A code above 0xF0 is read as -90 dB.
 pub fn dac_volume_get<P: Sgtl5000Port>(p: P) -> ?MilliDb [hw]
     let Some(v) = reg_read(p, DAC_VOL) else return None
-    var code = v & 0xFF
-    if code < DAC_BASE_CODE
-        code = DAC_BASE_CODE
-    if code > 0xF0
-        code = 0xF0
+    let code = int.clamp(v & 0xFF, DAC_BASE_CODE, 0xF0)
     Some(MilliDb { mdb: 0 - (code - DAC_BASE_CODE) * DAC_STEP_MDB })
 
 // Sets the DAC's volume ramp: whether a volume or mute change ramps

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2 — 2026-11-29
+
+The package asks for devices-nv ^0.4.1, the release the migrated drivers ask for, and for novo 0.26.3 or later, for the minimum and the clamp that the standard library holds.
+
+### Changed
+
+- `adc_volume_of` holds the gain to its ceiling with `math.min`, and `dac_volume_get` holds the code to the part's range with `int.clamp`.  No signature and no answer changed.
+- The package keeps `Sgtl5000Port` and its own `reg_read`, `reg_write` and `reg_update`: the part's registers are 16 bits wide and addressed by 16 bits, where devices-nv's `RegPort` reads and writes 8-bit registers, so `RegPort` does not apply.  `i2c_setup` keeps its body because it takes no pin port.
+- Image size of `examples/headphones.nv`, flash total, before and after: 14,680 bytes on nrf52840-dk, 16,080 on nrf54lm20-dk and 9,532 on nrf52-qemu, equal in each.  A probe that calls `adc_volume_of` and `dac_volume_get` is 5,460 bytes on nrf52840-dk and 7,376 on nrf52-qemu before and after.
+
 ## 0.2.1 — 2026-11-27
 
 The README example calls `part.codec_set_mute` without a binding.  `examples/headphones.nv` keeps `let _ =` before the two `push` calls that fill the buffer and says in a comment that the frames fit it.  No signature of the package changed.
