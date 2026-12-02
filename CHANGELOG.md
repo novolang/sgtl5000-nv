@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.3 — 2026-12-02
+
+### Changed
+
+- `i2c_read_word` takes the 16-bit register with `bytes.read_u16_be` in place of shifting and or-ing the two octets.  No signature and no answer changed.  The package needs novo 0.26.7 or later, whose reader over a `Vec[u8; N]` links no larger than the shifts on a device.
+- Image size of `examples/headphones.nv`, flash total, before and after: 14,400 and 14,288 bytes on nrf52840-dk, 15,736 and 15,624 bytes on nrf54lm20-dk; unchanged at 9,192 bytes on nrf52-qemu.
+
 ## 0.2.2 — 2026-11-29
 
 The package asks for devices-nv ^0.4.1, the release the migrated drivers ask for, and for novo 0.26.3 or later, for the minimum and the clamp that the standard library holds.

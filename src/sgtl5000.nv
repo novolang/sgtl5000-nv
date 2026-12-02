@@ -252,7 +252,7 @@ pub fn i2c_read_word<B: I2cBus>(bus: B, w: DeviceWiring, reg: Int) -> ?Int [hw]
         return None
     if dst.len() != 2
         return None
-    Some((dst[0] as Int << 8) | dst[1] as Int)
+    Some(bytes.read_u16_be(dst, 0))
 
 // Writes `v` to the 16-bit register `reg` in one I2C transaction, the two
 // address bytes and the two data bytes: whether the part acknowledged.

@@ -25,7 +25,7 @@ cp "$PKG/examples/headphones.nv" "$WORK/src/main.nv"
 cat > "$WORK/novo.toml" <<EOF
 [package]
 name    = "sgtl5000-nv-device"
-version = "0.2.2"
+version = "0.2.3"
 main    = "src/main.nv"
 
 [dependencies]
